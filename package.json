@@ -1,6 +1,6 @@
 {
   "name": "magpie-keep-awake",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Keep the display awake while the Magpie desktop app runs on macOS.",
   "type": "module",
   "main": "index.mjs",

@@ -4,7 +4,17 @@ macOS 桌面版 Magpie 的本地插件。启用后，只要 Magpie 还在运行�
 
 ## 安装
 
-先克隆仓库，或从 GitHub 下载 ZIP 并解压。
+在 Magpie 打开 **插件 → 发现**，在「已有想装的？」一栏粘贴以下 GitHub 地址，再点 **安装**。
+
+```text
+https://github.com/liuzelei/magpie-keep-awake
+```
+
+已从 GitHub 安装旧版时，在 **插件 → 已安装** 更新这一个插件。
+
+### 从本地文件夹安装
+
+克隆仓库，或从 GitHub 下载 ZIP 并解压。
 
 ```bash
 git clone https://github.com/liuzelei/magpie-keep-awake.git

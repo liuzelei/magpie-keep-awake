@@ -61,10 +61,10 @@ function alive(pid) {
   }
 }
 
-function isLocalPlugin(spec) {
-  if (typeof spec !== "string" || !isAbsolute(spec)) return false
+function isThisPluginPath(path) {
+  if (typeof path !== "string" || !isAbsolute(path)) return false
   try {
-    const target = realpathSync(spec)
+    const target = realpathSync(path)
     return target === entry || target === dirname(entry)
   } catch {
     return false
@@ -74,8 +74,17 @@ function isLocalPlugin(spec) {
 async function enabled(directory) {
   try {
     const list = JSON.parse(await readFile(join(directory, "plugins.json"), "utf8"))
-    return Array.isArray(list?.plugins) && list.plugins.some((plugin) =>
-      plugin && plugin.off !== true && isLocalPlugin(plugin.spec))
+    if (!Array.isArray(list?.plugins)) return false
+    const active = list.plugins.filter((plugin) => plugin && plugin.off !== true)
+    if (active.some((plugin) => isThisPluginPath(plugin.spec))) return true
+
+    // Magpie keeps the Git spec in plugins.json and maps it to the installed
+    // package name in its Bun project. Match the current install and exact spec.
+    const project = join(directory, "plugins")
+    if (!isThisPluginPath(join(project, "node_modules", id))) return false
+    const manifest = JSON.parse(await readFile(join(project, "package.json"), "utf8"))
+    const spec = manifest?.dependencies?.[id]
+    return typeof spec === "string" && active.some((plugin) => plugin.spec === spec)
   } catch {
     return false
   }
