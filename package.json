@@ -1,0 +1,14 @@
+{
+  "name": "magpie-keep-awake",
+  "version": "1.0.0",
+  "description": "Keep the display awake while the Magpie desktop app runs on macOS.",
+  "type": "module",
+  "main": "index.mjs",
+  "magpie": {
+    "name": "Keep Awake · 屏幕常亮",
+    "summary": {
+      "en": "Keep the Mac and display awake while Magpie runs, even with the gateway paused.",
+      "zh": "Magpie 运行时让 Mac 和屏幕保持唤醒，网关暂停时也生效。"
+    }
+  }
+}
